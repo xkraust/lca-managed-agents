@@ -1,8 +1,40 @@
-# Stav integrace Fakturoid MCP
+# Stav projektu
+
+## Obsah
+
+- [LangSmith a předplatné](#langsmith-a-předplatné)
+  - [Akce na LangSmith Plus](#akce-na-langsmith-plus)
+  - [Zrušení tarifu Plus](#zrušení-tarifu-plus)
+- [Cloudový sandbox](#cloudový-sandbox)
+- [Fakturoid MCP](#fakturoid-mcp)
+  - [Jak připojení v budoucnu obnovit](#jak-připojení-v-budoucnu-obnovit)
+    - [Ruční přihlášení z PowerShellu](#ruční-přihlášení-z-powershellu)
+  - [Ověření a ukončení](#ověření-a-ukončení)
+
+## LangSmith a předplatné
+
+- **Vývoj pro kurz.** Organizaci **Personal** ponecháme na tarifu **Developer**. Agent `design-studio` poběží lokálně přes `mda dev` a pro odpovědi bude volat Claude přes API. Cvičení s hostovaným nasazením `mda deploy` přeskočíme. [Lokální vývoj Managed Agents](https://docs.langchain.com/langsmith/python/managed-agents-quickstart)
+- **Případná zkouška Plus.** Pod stejným účtem lze založit další organizaci přes nabídku organizací a volbu **+ Create organization**. Pro sdílenou organizaci LangSmith vyžaduje nastavení fakturace a platební kartu. Plus lze aktivovat v nové organizaci a později se pod stejným účtem přepnout zpět do **Personal**. [Vytvoření organizace](https://docs.langchain.com/langsmith/set-up-hierarchy)
+
+### Akce na LangSmith Plus
+
+Ověřeno **20. prosince 2026**. LangChain nabízí novým předplatitelům Plus **první místo zdarma do 31. prosince 2026**. Běžná cena je **39 USD za místo měsíčně**. Spotřeba nad rámec tarifu se může účtovat zvlášť. Před aktivací si v nastavení fakturace vybrané organizace ověř, že se na ni akce vztahuje, a zkontroluj datum první platby. [Oznámení akce](https://www.langchain.com/blog/langsmith-managed-agents) · [Ceník LangSmith](https://www.langchain.com/pricing)
+
+### Zrušení tarifu Plus
+
+Plus lze zrušit už v prvním fakturačním období. V organizaci s tarifem Plus otevři **Settings → Usage and Billing → Plans and Billing** a zvol **Cancel Subscription** před dalším obnovením. Pokud využíváš akci jen do konce prosince, zruš Plus před obnovením na leden a ověř datum ukončení v potvrzení. Přístup k Plus zůstává aktivní do konce aktuálního fakturačního období. Organizace se automaticky nevrátí na Developer. Pokud byl Plus aktivovaný v samostatné organizaci, můžeš pod stejným účtem dál používat **Personal**. [Návod ke zrušení](https://support.langchain.com/articles/9746887421-how-do-i-cancel-my-langsmith-subscription)
+
+## Cloudový sandbox
+
+Ověřeno **20. prosince 2026** v organizaci **Personal**, workspace **Workspace 1**, na tarifu **Developer**. V nastavení **Sandboxes** bylo potřeba přidat platební kartu přes **Add card to access Sandboxes**. Do té doby LangSmith vracel `Sandbox feature is not enabled for this organization`. Spotřeba nad zahrnutý limit se podle nastavení účtu účtuje podle využití.
+
+Deklaraci obsahuje [sandbox/__init__.py](sandbox/__init__.py). Agent běží na PC přes `mda dev` a příkazy spouští v Linuxu u LangSmithu. Při testu vytvořil `/workspace/sandbox-check.txt` se třemi řádky. Nástroj `execute` potvrdil počet řádků i prostředí Linux a skončil s kódem 0. Limit příkazu i doba nečinnosti sandboxu jsou nastavené na 600 sekund.
+
+## Fakturoid MCP
 
 Lokální agent `design-studio` při zkoušce přes oficiální MCP server Fakturoidu vypsal vydané faktury. Běžel přes `mda dev` bez nasazení na LangSmith. Po zkoušce byl konektor Fakturoidu odebrán z konfigurace agenta a jeho přístupový token z projektového `.env`. V `tools/mcp.py` zůstává dřívější konfigurace vyhledávání Parallel.
 
-## Jak připojení v budoucnu obnovit
+### Jak připojení v budoucnu obnovit
 
 V projektu s `managed-deepagents` byla vyzkoušena verze 0.10.3. Do stávajícího slovníku `servers` předávaného funkci `define_mcp` přidej následující položku a z `managed_deepagents` importuj také `connections`.
 
@@ -16,7 +48,7 @@ V projektu s `managed-deepagents` byla vyzkoušena verze 0.10.3. Do stávající
 
 Při `mda dev` odpovídá připojení `fakturoid-mcp` proměnná `MDA_DEV_FAKTUROID_MCP`. Obsahuje samotný OAuth access token bez předpony `Bearer`. Osobní údaje pro REST API v3 ani přihlášení jiného MCP klienta tento token neposkytnou. [Lokální připojení v LangSmith](https://docs.langchain.com/langsmith/python/managed-agents-connections#develop-locally)
 
-### Ruční přihlášení z PowerShellu
+#### Ruční přihlášení z PowerShellu
 
 Všechny kroky proveď ve stejném okně PowerShellu v kořeni budoucího projektu. Příklad používá veřejného OAuth klienta, jednorázový autorizační kód a PKCE S256. Adresy a podporované parametry zveřejňuje Fakturoid v [metadatech OAuth pro MCP](https://app.fakturoid.cz/.well-known/oauth-authorization-server/mcp/v1).
 

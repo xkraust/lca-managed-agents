@@ -1,0 +1,26 @@
+id_transakce,datum,ucet,kategorie,mena,castka_czk,popis,id_prevodu
+TX001,2026-10-30,Provozní,Zakázky,CZK,56000,Úhrada říjnové zakázky,
+TX002,2026-11-02,Provozní,Nájem,CZK,-26000,Nájem kanceláře za listopad,
+TX003,2026-11-03,Provozní,Paušály,CZK,45000,Měsíční paušál klienta A,
+TX004,2026-11-04,Provozní,Zakázky,CZK,58000,Úhrada zakázky Z-101,
+TX005,2026-11-05,Provozní,Software,CZK,-9200,Licence grafického softwaru,
+TX006,2026-11-06,Provozní,Marketing,CZK,-12000,Listopadová reklamní kampaň,
+TX007,2026-11-07,Provozní,Ostatní provoz,CZK,-1800,Kancelářské potřeby,
+TX008,2026-11-09,Provozní,Interní převod,CZK,-50000,Převod do rezervy,PREV-001
+TX009,2026-11-09,Rezervní,Interní převod,CZK,50000,Přijetí převodu z provozního účtu,PREV-001
+TX010,2026-11-10,Provozní,Zakázky,CZK,72000,Úhrada zakázky Z-102,
+TX011,2026-11-11,Provozní,Externí služby,CZK,-16000,Dodavatel ilustrací,
+TX012,2026-11-12,Provozní,Mzdy,CZK,-139500,Výplata mezd,
+TX013,2026-11-13,Provozní,Software,CZK,-6300,Licence pro správu projektů,
+TX014,2026-11-16,Provozní,Paušály,CZK,45000,Měsíční paušál klienta B,
+TX015,2026-11-17,Provozní,Marketing,CZK,-14500,Dodatečná propagace kampaně,
+TX016,2026-11-18,Provozní,Externí služby,CZK,-25000,Externí produkce videa,
+TX017,2026-11-19,Provozní,Zakázky,CZK,55000,Úhrada zakázky Z-103,
+TX018,2026-11-20,Provozní,Ostatní provoz,CZK,-2400,Kurýrní služby,
+TX019,2026-11-23,Provozní,Marketing,CZK,-11500,Propagace listopadové akce,
+TX020,2026-11-24,Rezervní,Interní převod,CZK,-20000,Převod z rezervy,PREV-002
+TX021,2026-11-24,Provozní,Interní převod,CZK,20000,Přijetí převodu z rezervy,PREV-002
+TX022,2026-11-25,Provozní,,CZK,-2450,Karetní platba bez dokladu,
+TX023,2026-11-26,Provozní,Ostatní provoz,CZK,-1700,Bankovní a provozní poplatky,
+TX024,2026-11-30,Provozní,Paušály,CZK,4000,Doplatek paušálu klienta C,
+TX025,2026-12-01,Provozní,Zakázky,CZK,35000,Úhrada zakázky Z-104,

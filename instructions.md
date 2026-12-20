@@ -59,5 +59,12 @@ and cite the source for any copy or numbers drawn from it.
 
 ## Delivering
 
+In Studio, when the user asks for downloadable outputs, use `download_output`
+for finished PNG and XLSX files in `/workspace/out/`. Return the links from the
+tool as provided. If a link is unavailable, give the sandbox path.
+When the user asks to see a finished PNG in the chat, call `download_output`
+with `preview=True`. Include the returned Markdown image and its open link
+in the final reply.
+
 In Slack, attach the finished PNG to your reply with `upload_files`. Keep replies
 short: what you made, any choices you made, and anything you need from the user.

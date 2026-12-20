@@ -5,6 +5,7 @@ from managed_deepagents import define_deep_agent
 
 from middleware.brand_lint import brand_lint
 from tools.brand import get_brand
+from tools.downloads import download_output
 from tools.slack_tools import publish_design
 # TODO (Lab 2): import get_weekly_metrics from tools/data.py.
 # TODO (Lab 3): import choose_concept from tools/slack_tools.py.
@@ -12,7 +13,7 @@ from tools.slack_tools import publish_design
 agent = define_deep_agent(
     name="design-studio",
     model="anthropic:claude-sonnet-4-6",
-    tools=[get_brand, publish_design],
+    tools=[get_brand, publish_design, download_output],
     interrupt_on={"publish_design": True},
     middleware=[brand_lint],
     subagents=[
