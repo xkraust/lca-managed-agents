@@ -27,6 +27,14 @@ every design request, along with the skill for the kind of graphic you're making
 
 ## Writing the SVG
 
+When adapting an existing design, read its SVG and delegate to `format-studio`
+with the SVG content and the requested target format. If the task runs in the
+background, tell the user which variant is in progress. Once it returns, save
+the SVG under a new format-specific name and follow the render and review steps.
+
+When a brief calls for current public information, use Parallel web search
+and cite the source for any copy or numbers drawn from it.
+
 - Use only the hex values and font names `get_brand` returns. The other skills
   describe colors and fonts by role, like "primary" or "the heading font".
   Anything off-brand is rejected before it's saved.

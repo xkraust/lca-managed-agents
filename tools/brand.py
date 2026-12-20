@@ -14,7 +14,7 @@ BRAND_FILE = Path(__file__).resolve().parent.parent / "brand.json"
 
 
 def load_brand() -> dict:
-    return json.loads(BRAND_FILE.read_text())
+    return json.loads(BRAND_FILE.read_text(encoding="utf-8"))
 
 
 def describe_brand(format: str) -> str:
@@ -29,7 +29,7 @@ def describe_brand(format: str) -> str:
     )
 
 
-# TODO (Lab 1): write the get_brand tool here. The agent calls it before it draws,
-# so it uses your brand's exact values, and the critic uses it to check them.
-# The logic is already written in describe_brand above: the tool's body is just
-#     return describe_brand(format)
+@tool
+def get_brand(format: str) -> str:
+    """Get exact brand colors, fonts, and canvas size for a format before drawing or checking a design."""
+    return describe_brand(format)

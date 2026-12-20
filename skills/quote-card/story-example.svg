@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <!-- Background -->
+  <rect width="1080" height="1920" fill="#FAF6EF"/>
+
+  <!-- Opening quotation mark — accent, Fraunces 700, 220px -->
+  <text x="96" y="772" font-family="Fraunces" font-size="220" font-weight="700" fill="#E8B04B">"</text>
+
+  <!-- Quote body — Fraunces 600, 80px, primary, line-height 1.25 (dy=100) -->
+  <text font-family="Fraunces" font-size="80" font-weight="600" fill="#3C4E46">
+    <tspan x="96" y="848">[First line of quote]</tspan>
+    <tspan x="96" dy="100">[Second line]</tspan>
+  </text>
+
+  <!-- Speaker name — Inter 600, 32px, text -->
+  <text x="96" y="1016" font-family="Inter" font-size="32" font-weight="600" fill="#1A1A1A">[Speaker]</text>
+
+  <!-- Role — Inter 400, 26px, muted -->
+  <text x="96" y="1058" font-family="Inter" font-size="26" font-weight="400" fill="#5E6B63">[Role]</text>
+
+  <!-- Brand sign-off — bottom-right, Inter 600, 24px, muted -->
+  <text x="984" y="1824" text-anchor="end" font-family="Inter" font-size="24" font-weight="600" fill="#5E6B63">Velký vezír</text>
+</svg>
