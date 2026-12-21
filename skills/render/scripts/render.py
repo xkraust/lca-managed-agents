@@ -1,8 +1,8 @@
 """Turn an SVG design into a PNG.
 
 Usage: python /workspace/render.py /workspace/designs/<name>.svg
-Writes /workspace/out/<name>.png. The first run downloads the design's fonts
-from Google Fonts, so it takes a few extra seconds.
+Writes /workspace/out/<name>.png. The first run downloads and caches the
+design's fonts, so it takes a few extra seconds.
 """
 
 import re
@@ -15,25 +15,57 @@ from pathlib import Path
 import resvg_py
 
 FONTS = Path("/workspace/.fonts")
+FONT_SOURCE = (
+    "https://raw.githubusercontent.com/expo/google-fonts/"
+    "2b452f47b1d4766654eb45ff90c0e89960f0f039/font-packages"
+)
+WEIGHT_NAMES = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
 
 
-def download_font(family: str) -> None:
-    """Save a Google Font's regular and bold weights as TTF files, once per sandbox."""
-    if list(FONTS.glob(family.replace(" ", "") + "-*.ttf")):
-        return
+def google_font_sources(family: str) -> dict[int, str]:
     for weights in (":wght@400;500;600;700", ":wght@400;700", ""):
         url = f"https://fonts.googleapis.com/css2?family={urllib.parse.quote_plus(family)}{weights}"
         try:
             # A plain user agent makes Google Fonts serve TTF files, which resvg can read.
-            css = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "curl/8"})).read().decode()
-            break
+            request = urllib.request.Request(url, headers={"User-Agent": "curl/8"})
+            with urllib.request.urlopen(request, timeout=10) as response:
+                css = response.read().decode()
+            return {
+                int(weight): src
+                for weight, src in re.findall(r"font-weight:\s*(\d+);.*?src:\s*url\((.*?)\)", css, re.S)
+            }
         except urllib.error.HTTPError:
             continue
-    else:
-        print(f"Couldn't find {family!r} on Google Fonts, so it was left out.")
+    return {}
+
+
+def fetch_fonts(sources: dict[int, str]) -> dict[int, bytes]:
+    fonts = {}
+    for weight, url in sources.items():
+        with urllib.request.urlopen(url, timeout=10) as response:
+            fonts[weight] = response.read()
+    return fonts
+
+
+def download_font(family: str) -> None:
+    """Cache the font's TTF files once per sandbox."""
+    cache_name = family.replace(" ", "")
+    if list(FONTS.glob(cache_name + "-*.ttf")):
         return
-    for weight, src in re.findall(r"font-weight:\s*(\d+);.*?src:\s*url\((.*?)\)", css, re.S):
-        (FONTS / f"{family.replace(' ', '')}-{weight}.ttf").write_bytes(urllib.request.urlopen(src).read())
+    try:
+        fonts = fetch_fonts(google_font_sources(family))
+    except OSError:
+        if family not in {"Fraunces", "Inter"}:
+            raise
+        # Some sandboxes cannot reach the Google Fonts API.
+        fonts = fetch_fonts({
+            weight: f"{FONT_SOURCE}/{family.lower()}/{weight}{name}/{family}_{weight}{name}.ttf"
+            for weight, name in WEIGHT_NAMES.items()
+        })
+    if not fonts:
+        print(f"Couldn't find {family!r} on Google Fonts, so it was left out.")
+    for weight, data in fonts.items():
+        (FONTS / f"{cache_name}-{weight}.ttf").write_bytes(data)
 
 
 svg_path = Path(sys.argv[1])
